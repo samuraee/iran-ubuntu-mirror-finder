@@ -102,6 +102,16 @@ if [ -n "$best_mirror" ]; then
     echo -e "${CYAN}$best_mirror${WHITE} with speed ${GREEN}$best_speed KB/s${NC}"
     echo -e "${BLUE}--------------------------------------------${NC}"
 
+    read -r -p "Set this mirror as the default Ubuntu mirror? [y/N] " confirm
+    case "$confirm" in
+        [yY]|[yY][eE][sS])
+            ;;
+        *)
+            echo -e "${CYAN}Skipped changing the default mirror.${NC}"
+            exit 0
+            ;;
+    esac
+
     version=$(lsb_release -sr | cut -d '.' -f 1)
 
     if [[ "$version" -ge 24 ]]; then
